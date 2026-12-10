@@ -43,7 +43,7 @@
 
 **Custom domain.** Add it to the Keila service, set `URL_HOST` to the bare domain (no `https://`) and redeploy. Keep `HASHID_SALT` unchanged, or links in mail you already sent stop working.
 
-**Memory.** Measured on Railway: Keila uses about 0.2 GB and Postgres under 0.1 GB, so both fit the 0.5 GB per-service limit of Railway's Free plan. Below 256 MB Keila shows what to change instead of being killed.
+**Memory.** Measured on Railway with 2,000 contacts: Keila uses about 0.3 GB and Postgres about 0.15 GB, so both fit the 0.5 GB per-service limit of Railway's Free plan. Below 256 MB Keila shows what to change instead of being killed. The template turns off Keila's boot-time time-zone data download (`DISABLE_TZDATA_UPDATES`), which briefly needs more than 0.5 GB; the bundled data is refreshed with each upgrade.
 
 **Upgrades.** The template pins a Keila release. Each new release is tested and pushed to the template's repository, and Railway offers it to your deploys as an update; Keila runs any new migrations on its next boot.
 

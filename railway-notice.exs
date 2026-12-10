@@ -73,7 +73,7 @@ defmodule RailwayNotice do
     <style>body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;color:#222}
     pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem;border-radius:6px}</style></head>
     <body><h1>Keila is not running yet</h1><pre>#{esc}</pre>
-    <p>Fix it in the Keila service's <b>Variables</b> tab on Railway; the service redeploys on its own.
+    <p>Fix it on Railway in the Keila service's <b>Variables</b> tab (memory: <b>Settings &gt; Resources</b>); the service redeploys on its own.
     This page refreshes every 20 seconds.</p></body></html>
     """
   end
