@@ -1,0 +1,195 @@
+{
+  "services": {
+    "2e247fbf-eb5b-4cb0-a755-257f7a40d62f": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/keila/main/icon.svg",
+      "name": "Keila",
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/auth/login",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/data"
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/keila",
+        "rootDirectory": null
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:4000": {
+            "port": 4000
+          }
+        },
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "1b4f82c1-f46d-4ed2-ac61-1d32334e949e": {
+          "mountPath": "/data"
+        }
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "4000",
+          "description": "Port Keila listens on; leave it at 4000.",
+          "isOptional": false
+        },
+        "URL_HOST": {
+          "defaultValue": "${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Domain Keila is opened on, without https://. Links in emails and forms use it. On a custom domain, set it to that domain and redeploy.",
+          "isOptional": false
+        },
+        "URL_SCHEMA": {
+          "defaultValue": "https",
+          "description": "Railway serves the domain over https; leave as is.",
+          "isOptional": false
+        },
+        "URL_PORT": {
+          "defaultValue": "443",
+          "description": "Public port of the domain; leave as is.",
+          "isOptional": false
+        },
+        "DB_URL": {
+          "defaultValue": "${{Postgres.DATABASE_URL}}",
+          "description": "Postgres connection, wired to the bundled Postgres; leave as is.",
+          "isOptional": false
+        },
+        "SECRET_KEY_BASE": {
+          "defaultValue": "${{secret(64)}}",
+          "description": "Signs sessions and links; generated at deploy. Changing it signs everyone out.",
+          "isOptional": false
+        },
+        "HASHID_SALT": {
+          "defaultValue": "${{secret(32)}}",
+          "description": "Salt for the public IDs in campaign, form and unsubscribe links; generated at deploy. Never change it once you have sent mail, or old links break.",
+          "isOptional": false
+        },
+        "KEILA_USER": {
+          "defaultValue": "admin@example.com",
+          "description": "Email you sign in with. The admin account is created from it on the first boot only; change the email later in Keila under Account.",
+          "isOptional": false
+        },
+        "KEILA_PASSWORD": {
+          "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Password of the admin account (10+ characters), generated at deploy and used on the first boot only. Change it later in Keila under Account.",
+          "isOptional": false
+        },
+        "DISABLE_REGISTRATION": {
+          "defaultValue": "true",
+          "description": "true keeps sign-up closed, so only the admin and the users the admin creates can sign in. Set false to let anyone register.",
+          "isOptional": false
+        },
+        "MAILER_SMTP_HOST": {
+          "defaultValue": "",
+          "description": "SMTP relay for Keila's own emails (password resets, new-user activation). Empty turns those off; newsletters don't need it. Railway opens outbound SMTP on the Pro plan only.",
+          "isOptional": true
+        },
+        "MAILER_SMTP_PORT": {
+          "defaultValue": "587",
+          "description": "SMTP port.",
+          "isOptional": true
+        },
+        "MAILER_SMTP_USER": {
+          "defaultValue": "",
+          "description": "SMTP user (defaults to MAILER_SMTP_FROM_EMAIL).",
+          "isOptional": true
+        },
+        "MAILER_SMTP_PASSWORD": {
+          "defaultValue": "",
+          "description": "SMTP password.",
+          "isOptional": true
+        },
+        "MAILER_SMTP_FROM_EMAIL": {
+          "defaultValue": "keila@${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Sender address of Keila's own emails.",
+          "isOptional": true
+        }
+      }
+    },
+    "a7848833-c6c5-4142-ad65-d4ea57da14cf": {
+      "icon": "https://devicons.railway.com/i/postgresql.svg",
+      "name": "Postgres",
+      "build": {},
+      "deploy": {
+        "requiredMountPath": "/var/lib/postgresql/data"
+      },
+      "source": {
+        "image": "ghcr.io/railwayapp-templates/postgres-ssl:17"
+      },
+      "variables": {
+        "PGDATA": {
+          "defaultValue": "/var/lib/postgresql/data/pgdata",
+          "description": "Location where the database will be initialized",
+          "isOptional": false
+        },
+        "PGHOST": {
+          "defaultValue": "${{RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Railway Private Domain Name.",
+          "isOptional": false
+        },
+        "PGPORT": {
+          "defaultValue": "5432",
+          "description": "Port to connect to Postgres.",
+          "isOptional": false
+        },
+        "PGUSER": {
+          "defaultValue": "${{ POSTGRES_USER }}",
+          "description": "Required variable for Data panel",
+          "isOptional": false
+        },
+        "PGDATABASE": {
+          "defaultValue": "${{POSTGRES_DB}}",
+          "description": "Required variable for the data panel.",
+          "isOptional": false
+        },
+        "PGPASSWORD": {
+          "defaultValue": "${{POSTGRES_PASSWORD}}",
+          "description": "Required variable for Data panel",
+          "isOptional": false
+        },
+        "POSTGRES_DB": {
+          "defaultValue": "keila",
+          "description": "Default database created when image is started.",
+          "isOptional": false
+        },
+        "DATABASE_URL": {
+          "defaultValue": "postgresql://${{PGUSER}}:${{POSTGRES_PASSWORD}}@${{RAILWAY_PRIVATE_DOMAIN}}:5432/${{PGDATABASE}}",
+          "description": "URL to connect to Postgres database.",
+          "isOptional": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "postgres",
+          "description": "User to connect to Postgres DB",
+          "isOptional": false
+        },
+        "SSL_CERT_DAYS": {
+          "defaultValue": "820",
+          "description": "SSL certificate expiry in days.",
+          "isOptional": true
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{ secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\") }}",
+          "description": "Password to connect to DB",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Allow Postgres to cleanly shut down",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "1a9b4229-d648-4c14-96ed-0154dc974125": {
+          "mountPath": "/var/lib/postgresql/data"
+        }
+      }
+    }
+  },
+  "buckets": {}
+}
