@@ -92,7 +92,12 @@ while :; do
   tries=$((tries + 1))
   pause=$((tries * 60)); [ "$pause" -gt 600 ] && pause=600
   log "Keila stopped with exit code $code (attempt $tries); showing the notice page and starting again in ${pause}s."
-  RAILWAY_NOTICE="Keila stopped with exit code $code (attempt $tries). The reason is in this service's deploy logs just above this message: most often the database password in DB_URL is wrong, or the database was reset. Keila starts again by itself in ${pause} seconds." \
+  if [ "$code" = 137 ]; then
+    why="It was killed, most likely for running out of memory: raise the service's memory limit in Settings > Resources."
+  else
+    why="The reason is in this service's deploy logs just above this message: most often the database password in DB_URL is wrong, or the database was reset."
+  fi
+  RAILWAY_NOTICE="Keila stopped with exit code $code (attempt $tries). $why Keila starts again by itself in ${pause} seconds." \
     elixir "$NOTICE" park &
   child=$!
   sleep "$pause" &

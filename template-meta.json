@@ -3,5 +3,6 @@
   "description": "Keila open-source newsletter tool, a Mailchimp alternative, with Postgres.",
   "category": "Automation",
   "image": "https://raw.githubusercontent.com/two-workspaces/keila/main/icon.svg",
-  "short_name": "Keila Server"
+  "short_name": "Keila Server",
+  "id": "dbc62ea9-fde3-4392-b227-c925169f2a03"
 }
